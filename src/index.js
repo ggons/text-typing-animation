@@ -1,4 +1,4 @@
-const h = require('hangul-js');
+var h = require('hangul-js');
 
 var TextTypingAnimation = (function () {
   var defaultOptions = {
@@ -34,6 +34,24 @@ var TextTypingAnimation = (function () {
     return duration / textLen;
   }
 
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function render(element, text) {
+    element.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
+  }
+
+  function finishStep() {
+    this._isProcessing = false;
+    execute.call(this);
+  }
+
   function writeText(writeTextArr) {
     var that = this;
     var element = this.element;
@@ -42,56 +60,55 @@ var TextTypingAnimation = (function () {
     var duration = step.duration;
 
     var writeTextArrLen = writeTextArr.length;
-    if (writeTextArrLen > 0) {
-      if (duration) {
-        delay = calcDelayByDuration(duration, writeTextArrLen);
+    if (writeTextArrLen === 0) {
+      finishStep.call(this);
+      return;
+    }
+
+    if (duration) {
+      delay = calcDelayByDuration(duration, writeTextArrLen);
+    }
+
+    var count = 0;
+    this.interval = setInterval(function () {
+      if (that.status === STATUS_PAUSE) {
+        return true;
       }
 
-      var count = 0;
-      this.interval = setInterval(function () {
-        if (that.status === STATUS_PAUSE) {
-          return true;
-        }
-        
-        that.status = STATUS_START;
+      that.status = STATUS_START;
 
-        element.innerHTML = writeTextArr[count].replace(/\n/gi, '<br>');
-        count++;
-        
-        if (count === writeTextArrLen) {
-          clearInterval(that.interval);
-          that.interval = null;
-          that._isProcessing = false;
-          that.text = element.innerHTML.replace(/(<br>)/gm, '\n');
-          execute.call(that);
-        }
-      }, delay);
-    }
+      that.text = writeTextArr[count];
+      render(element, that.text);
+      count++;
+
+      if (count === writeTextArrLen) {
+        clearInterval(that.interval);
+        that.interval = null;
+        finishStep.call(that);
+      }
+    }, delay);
   }
 
   function execute() {
     var _isProcessing = this._isProcessing;
     if (_isProcessing || this.steps.length === 0 || this.options.start === false) return false;
 
-    this.activeIndex++;
-    if (!this.steps[this.activeIndex]) {
+    // Only move the cursor when there is a step to run, so steps added
+    // after the queue has finished still play.
+    var nextIndex = this.activeIndex + 1;
+    if (!this.steps[nextIndex]) {
       var initRepeat = this.initOptions.repeat;
-      if (initRepeat === false) {
-        return false;
-      }
-
       if (initRepeat === true) {
-        this.activeIndex = 0;
-      } else if (typeof initRepeat === 'number') {
-        if (this.options.repeat + 1 === initRepeat) {
-          return false;
-        }
-
+        nextIndex = 0;
+      } else if (typeof initRepeat === 'number' && this.options.repeat + 1 < initRepeat) {
         this.options.repeat++;
-        this.activeIndex = 0;
+        nextIndex = 0;
+      } else {
+        return false;
       }
     }
 
+    this.activeIndex = nextIndex;
     this.activeStep = this.steps[this.activeIndex];
 
     this._isProcessing = true;
@@ -130,7 +147,7 @@ var TextTypingAnimation = (function () {
       var cvsList = newStrList[i];
 
       if (i !== 0) {
-        newStr += '<br>';
+        newStr += '\n';
       }
 
       for (var j = 0, cvsListLen = cvsList.length; j < cvsListLen; j++) {
@@ -195,19 +212,23 @@ var TextTypingAnimation = (function () {
   function delay() {
     var that = this;
     var step = this.activeStep;
-    var delay = step.delay;
 
-    setTimeout(function () {
-      that._isProcessing = false;
-      execute.call(that);
-    }, delay);
+    this.timeout = setTimeout(function () {
+      that.timeout = null;
+      if (that.status === STATUS_PAUSE) {
+        that._resumeAfterPause = function () {
+          finishStep.call(that);
+        };
+        return;
+      }
+      finishStep.call(that);
+    }, step.delay);
   }
 
   function clear() {
     this.text = '';
     this.element.innerHTML = '';
-    this._isProcessing = false;
-    execute.call(this);
+    finishStep.call(this);
   }
 
   TextTypingAnimation.prototype._init = function (element, options) {
@@ -216,6 +237,8 @@ var TextTypingAnimation = (function () {
     this.element = element;
     this.text = '';
     this.interval = null;
+    this.timeout = null;
+    this._resumeAfterPause = null;
     this.status = STATUS_WAIT;
     this.steps = [];
     this.activeStep = null;
@@ -262,13 +285,19 @@ var TextTypingAnimation = (function () {
   };
 
   TextTypingAnimation.prototype.back = function (obj) {
+    if (typeof obj === 'string') {
+      obj = { text: obj };
+    } else if (!obj) {
+      obj = {};
+    }
+
     obj.type = TYPE_BACK;
     this._initStep(obj);
     return this;
   };
 
   TextTypingAnimation.prototype.delay = function (delay) {
-    obj = { 
+    var obj = {
       type: TYPE_DELAY,
       delay: delay
     };
@@ -277,7 +306,7 @@ var TextTypingAnimation = (function () {
   };
 
   TextTypingAnimation.prototype.clear = function (duration) {
-    obj = { 
+    var obj = {
       type: TYPE_CLEAR,
       duration: duration ? duration : undefined
     };
@@ -296,6 +325,12 @@ var TextTypingAnimation = (function () {
       this.interval = null;
     }
 
+    if (this.timeout) {
+      clearTimeout(this.timeout);
+      this.timeout = null;
+    }
+
+    this._resumeAfterPause = null;
     this._isProcessing = false;
     this.activeIndex = -1;
     this.activeStep = null;
@@ -310,17 +345,15 @@ var TextTypingAnimation = (function () {
 
   TextTypingAnimation.prototype.restart = function () {
     this.status = STATUS_START;
+
+    var resume = this._resumeAfterPause;
+    if (resume) {
+      this._resumeAfterPause = null;
+      resume();
+    }
   };
 
   return TextTypingAnimation;
 })();
 
-if (typeof define == 'function' && define.amd) {
-  define(function(){
-    return TextTypingAnimation;
-  });
-} else if (typeof module !== 'undefined') {
-  module.exports = TextTypingAnimation;
-} else {
-  window.TextTypingAnimation = TextTypingAnimation;
-}
+module.exports = TextTypingAnimation;

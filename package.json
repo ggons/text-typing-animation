@@ -1,47 +1,46 @@
 {
   "name": "text-typing-animation",
-  "version": "0.2.2",
-  "description": "## Text Typing Animation",
+  "version": "0.3.0",
+  "description": "Typing animation for the web that types Korean (Hangul) jamo by jamo, like a real keyboard.",
   "main": "dist/text-typing-animation.js",
+  "unpkg": "dist/text-typing-animation.min.js",
+  "jsdelivr": "dist/text-typing-animation.min.js",
+  "types": "index.d.ts",
+  "files": [
+    "dist",
+    "index.d.ts"
+  ],
   "scripts": {
-    "start": "webpack-dev-server --config webpack.config.dev.js",
-    "build": "webpack"
+    "build": "node scripts/build.js",
+    "test": "npm run build && node --test test/*.test.js",
+    "prepublishOnly": "npm test"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/ggons/text-typing-animation.git"
   },
-  "engines": {
-    "node": ">=4.0.0"
-  },
   "bugs": {
     "url": "https://github.com/ggons/text-typing-animation/issues"
   },
+  "homepage": "https://github.com/ggons/text-typing-animation#readme",
   "keywords": [
     "text",
     "typing",
+    "typewriter",
     "animation",
     "hangul",
+    "korean",
     "effect"
   ],
   "author": "ggons <nyg4628@gmail.com>",
   "license": "MIT",
-  "homepage": "https://github.com/ggons/text-typing-animation.git",
-  "directories": {
-    "example": "examples"
-  },
-  "devDependencies": {
-    "html-webpack-plugin": "^3.2.0",
-    "webpack": "^4.29.6",
-    "webpack-cli": "^3.2.3",
-    "webpack-dev-server": "^3.2.1"
-  },
-  "babel": {
-    "presets": [
-      "env"
-    ]
+  "engines": {
+    "node": ">=4.0.0"
   },
   "dependencies": {
     "hangul-js": "^0.2.5"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
   }
 }

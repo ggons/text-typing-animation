@@ -1,122 +1,924 @@
-(function webpackUniversalModuleDefinition(root, factory) {
-	if(typeof exports === 'object' && typeof module === 'object')
-		module.exports = factory();
-	else if(typeof define === 'function' && define.amd)
-		define("TextTypingAnimation", [], factory);
-	else if(typeof exports === 'object')
-		exports["TextTypingAnimation"] = factory();
-	else
-		root["TextTypingAnimation"] = factory();
-})(window, function() {
-return /******/ (function(modules) { // webpackBootstrap
-/******/ 	// The module cache
-/******/ 	var installedModules = {};
-/******/
-/******/ 	// The require function
-/******/ 	function __webpack_require__(moduleId) {
-/******/
-/******/ 		// Check if module is in cache
-/******/ 		if(installedModules[moduleId]) {
-/******/ 			return installedModules[moduleId].exports;
-/******/ 		}
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		var module = installedModules[moduleId] = {
-/******/ 			i: moduleId,
-/******/ 			l: false,
-/******/ 			exports: {}
-/******/ 		};
-/******/
-/******/ 		// Execute the module function
-/******/ 		modules[moduleId].call(module.exports, module, module.exports, __webpack_require__);
-/******/
-/******/ 		// Flag the module as loaded
-/******/ 		module.l = true;
-/******/
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
-/******/
-/******/
-/******/ 	// expose the modules object (__webpack_modules__)
-/******/ 	__webpack_require__.m = modules;
-/******/
-/******/ 	// expose the module cache
-/******/ 	__webpack_require__.c = installedModules;
-/******/
-/******/ 	// define getter function for harmony exports
-/******/ 	__webpack_require__.d = function(exports, name, getter) {
-/******/ 		if(!__webpack_require__.o(exports, name)) {
-/******/ 			Object.defineProperty(exports, name, { enumerable: true, get: getter });
-/******/ 		}
-/******/ 	};
-/******/
-/******/ 	// define __esModule on exports
-/******/ 	__webpack_require__.r = function(exports) {
-/******/ 		if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 			Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 		}
-/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 	};
-/******/
-/******/ 	// create a fake namespace object
-/******/ 	// mode & 1: value is a module id, require it
-/******/ 	// mode & 2: merge all properties of value into the ns
-/******/ 	// mode & 4: return value when already ns object
-/******/ 	// mode & 8|1: behave like require
-/******/ 	__webpack_require__.t = function(value, mode) {
-/******/ 		if(mode & 1) value = __webpack_require__(value);
-/******/ 		if(mode & 8) return value;
-/******/ 		if((mode & 4) && typeof value === 'object' && value && value.__esModule) return value;
-/******/ 		var ns = Object.create(null);
-/******/ 		__webpack_require__.r(ns);
-/******/ 		Object.defineProperty(ns, 'default', { enumerable: true, value: value });
-/******/ 		if(mode & 2 && typeof value != 'string') for(var key in value) __webpack_require__.d(ns, key, function(key) { return value[key]; }.bind(null, key));
-/******/ 		return ns;
-/******/ 	};
-/******/
-/******/ 	// getDefaultExport function for compatibility with non-harmony modules
-/******/ 	__webpack_require__.n = function(module) {
-/******/ 		var getter = module && module.__esModule ?
-/******/ 			function getDefault() { return module['default']; } :
-/******/ 			function getModuleExports() { return module; };
-/******/ 		__webpack_require__.d(getter, 'a', getter);
-/******/ 		return getter;
-/******/ 	};
-/******/
-/******/ 	// Object.prototype.hasOwnProperty.call
-/******/ 	__webpack_require__.o = function(object, property) { return Object.prototype.hasOwnProperty.call(object, property); };
-/******/
-/******/ 	// __webpack_public_path__
-/******/ 	__webpack_require__.p = "";
-/******/
-/******/
-/******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = "./src/index.js");
-/******/ })
-/************************************************************************/
-/******/ ({
+/*! text-typing-animation v0.3.0 | MIT */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else if (typeof define === 'function' && define.amd) define([], factory);
+  else root.TextTypingAnimation = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+var TextTypingAnimation = (function() {
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __commonJS = function(cb, mod) {
+    return function __require() {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    };
+  };
 
-/***/ "./node_modules/hangul-js/hangul.js":
-/*!******************************************!*\
-  !*** ./node_modules/hangul-js/hangul.js ***!
-  \******************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+  // node_modules/hangul-js/hangul.js
+  var require_hangul = __commonJS({
+    "node_modules/hangul-js/hangul.js": function(exports, module) {
+      (function() {
+        "use strict";
+        var CHO = [
+          "\u3131",
+          "\u3132",
+          "\u3134",
+          "\u3137",
+          "\u3138",
+          "\u3139",
+          "\u3141",
+          "\u3142",
+          "\u3143",
+          "\u3145",
+          "\u3146",
+          "\u3147",
+          "\u3148",
+          "\u3149",
+          "\u314A",
+          "\u314B",
+          "\u314C",
+          "\u314D",
+          "\u314E"
+        ], JUNG = [
+          "\u314F",
+          "\u3150",
+          "\u3151",
+          "\u3152",
+          "\u3153",
+          "\u3154",
+          "\u3155",
+          "\u3156",
+          "\u3157",
+          ["\u3157", "\u314F"],
+          ["\u3157", "\u3150"],
+          ["\u3157", "\u3163"],
+          "\u315B",
+          "\u315C",
+          ["\u315C", "\u3153"],
+          ["\u315C", "\u3154"],
+          ["\u315C", "\u3163"],
+          "\u3160",
+          "\u3161",
+          ["\u3161", "\u3163"],
+          "\u3163"
+        ], JONG = [
+          "",
+          "\u3131",
+          "\u3132",
+          ["\u3131", "\u3145"],
+          "\u3134",
+          ["\u3134", "\u3148"],
+          ["\u3134", "\u314E"],
+          "\u3137",
+          "\u3139",
+          ["\u3139", "\u3131"],
+          ["\u3139", "\u3141"],
+          ["\u3139", "\u3142"],
+          ["\u3139", "\u3145"],
+          ["\u3139", "\u314C"],
+          ["\u3139", "\u314D"],
+          ["\u3139", "\u314E"],
+          "\u3141",
+          "\u3142",
+          ["\u3142", "\u3145"],
+          "\u3145",
+          "\u3146",
+          "\u3147",
+          "\u3148",
+          "\u314A",
+          "\u314B",
+          "\u314C",
+          "\u314D",
+          "\u314E"
+        ], HANGUL_OFFSET = 44032, CONSONANTS = [
+          "\u3131",
+          "\u3132",
+          "\u3133",
+          "\u3134",
+          "\u3135",
+          "\u3136",
+          "\u3137",
+          "\u3138",
+          "\u3139",
+          "\u313A",
+          "\u313B",
+          "\u313C",
+          "\u313D",
+          "\u313E",
+          "\u313F",
+          "\u3140",
+          "\u3141",
+          "\u3142",
+          "\u3143",
+          "\u3144",
+          "\u3145",
+          "\u3146",
+          "\u3147",
+          "\u3148",
+          "\u3149",
+          "\u314A",
+          "\u314B",
+          "\u314C",
+          "\u314D",
+          "\u314E"
+        ], COMPLETE_CHO = [
+          "\u3131",
+          "\u3132",
+          "\u3134",
+          "\u3137",
+          "\u3138",
+          "\u3139",
+          "\u3141",
+          "\u3142",
+          "\u3143",
+          "\u3145",
+          "\u3146",
+          "\u3147",
+          "\u3148",
+          "\u3149",
+          "\u314A",
+          "\u314B",
+          "\u314C",
+          "\u314D",
+          "\u314E"
+        ], COMPLETE_JUNG = [
+          "\u314F",
+          "\u3150",
+          "\u3151",
+          "\u3152",
+          "\u3153",
+          "\u3154",
+          "\u3155",
+          "\u3156",
+          "\u3157",
+          "\u3158",
+          "\u3159",
+          "\u315A",
+          "\u315B",
+          "\u315C",
+          "\u315D",
+          "\u315E",
+          "\u315F",
+          "\u3160",
+          "\u3161",
+          "\u3162",
+          "\u3163"
+        ], COMPLETE_JONG = [
+          "",
+          "\u3131",
+          "\u3132",
+          "\u3133",
+          "\u3134",
+          "\u3135",
+          "\u3136",
+          "\u3137",
+          "\u3139",
+          "\u313A",
+          "\u313B",
+          "\u313C",
+          "\u313D",
+          "\u313E",
+          "\u313F",
+          "\u3140",
+          "\u3141",
+          "\u3142",
+          "\u3144",
+          "\u3145",
+          "\u3146",
+          "\u3147",
+          "\u3148",
+          "\u314A",
+          "\u314B",
+          "\u314C",
+          "\u314D",
+          "\u314E"
+        ], COMPLEX_CONSONANTS = [
+          ["\u3131", "\u3145", "\u3133"],
+          ["\u3134", "\u3148", "\u3135"],
+          ["\u3134", "\u314E", "\u3136"],
+          ["\u3139", "\u3131", "\u313A"],
+          ["\u3139", "\u3141", "\u313B"],
+          ["\u3139", "\u3142", "\u313C"],
+          ["\u3139", "\u3145", "\u313D"],
+          ["\u3139", "\u314C", "\u313E"],
+          ["\u3139", "\u314D", "\u313F"],
+          ["\u3139", "\u314E", "\u3140"],
+          ["\u3142", "\u3145", "\u3144"]
+        ], COMPLEX_VOWELS = [
+          ["\u3157", "\u314F", "\u3158"],
+          ["\u3157", "\u3150", "\u3159"],
+          ["\u3157", "\u3163", "\u315A"],
+          ["\u315C", "\u3153", "\u315D"],
+          ["\u315C", "\u3154", "\u315E"],
+          ["\u315C", "\u3163", "\u315F"],
+          ["\u3161", "\u3163", "\u3162"]
+        ], CONSONANTS_HASH, CHO_HASH, JUNG_HASH, JONG_HASH, COMPLEX_CONSONANTS_HASH, COMPLEX_VOWELS_HASH;
+        function _makeHash(array) {
+          var length = array.length, hash = { 0: 0 };
+          for (var i = 0; i < length; i++) {
+            if (array[i])
+              hash[array[i].charCodeAt(0)] = i;
+          }
+          return hash;
+        }
+        CONSONANTS_HASH = _makeHash(CONSONANTS);
+        CHO_HASH = _makeHash(COMPLETE_CHO);
+        JUNG_HASH = _makeHash(COMPLETE_JUNG);
+        JONG_HASH = _makeHash(COMPLETE_JONG);
+        function _makeComplexHash(array) {
+          var length = array.length, hash = {}, code1, code2;
+          for (var i = 0; i < length; i++) {
+            code1 = array[i][0].charCodeAt(0);
+            code2 = array[i][1].charCodeAt(0);
+            if (typeof hash[code1] === "undefined") {
+              hash[code1] = {};
+            }
+            hash[code1][code2] = array[i][2].charCodeAt(0);
+          }
+          return hash;
+        }
+        COMPLEX_CONSONANTS_HASH = _makeComplexHash(COMPLEX_CONSONANTS);
+        COMPLEX_VOWELS_HASH = _makeComplexHash(COMPLEX_VOWELS);
+        function _isConsonant(c) {
+          return typeof CONSONANTS_HASH[c] !== "undefined";
+        }
+        function _isCho(c) {
+          return typeof CHO_HASH[c] !== "undefined";
+        }
+        function _isJung(c) {
+          return typeof JUNG_HASH[c] !== "undefined";
+        }
+        function _isJong(c) {
+          return typeof JONG_HASH[c] !== "undefined";
+        }
+        function _isHangul(c) {
+          return 44032 <= c && c <= 55203;
+        }
+        function _isJungJoinable(a, b) {
+          return COMPLEX_VOWELS_HASH[a] && COMPLEX_VOWELS_HASH[a][b] ? COMPLEX_VOWELS_HASH[a][b] : false;
+        }
+        function _isJongJoinable(a, b) {
+          return COMPLEX_CONSONANTS_HASH[a] && COMPLEX_CONSONANTS_HASH[a][b] ? COMPLEX_CONSONANTS_HASH[a][b] : false;
+        }
+        var disassemble = function(string, grouped) {
+          if (string === null) {
+            throw new Error("Arguments cannot be null");
+          }
+          if (typeof string === "object") {
+            string = string.join("");
+          }
+          var result = [], length = string.length, cho, jung, jong, code, r;
+          for (var i = 0; i < length; i++) {
+            var temp = [];
+            code = string.charCodeAt(i);
+            if (_isHangul(code)) {
+              code -= HANGUL_OFFSET;
+              jong = code % 28;
+              jung = (code - jong) / 28 % 21;
+              cho = parseInt((code - jong) / 28 / 21);
+              temp.push(CHO[cho]);
+              if (typeof JUNG[jung] === "object") {
+                temp = temp.concat(JUNG[jung]);
+              } else {
+                temp.push(JUNG[jung]);
+              }
+              if (jong > 0) {
+                if (typeof JONG[jong] === "object") {
+                  temp = temp.concat(JONG[jong]);
+                } else {
+                  temp.push(JONG[jong]);
+                }
+              }
+            } else if (_isConsonant(code)) {
+              if (_isCho(code)) {
+                r = CHO[CHO_HASH[code]];
+              } else {
+                r = JONG[JONG_HASH[code]];
+              }
+              if (typeof r === "string") {
+                temp.push(r);
+              } else {
+                temp = temp.concat(r);
+              }
+            } else if (_isJung(code)) {
+              r = JUNG[JUNG_HASH[code]];
+              if (typeof r === "string") {
+                temp.push(r);
+              } else {
+                temp = temp.concat(r);
+              }
+            } else {
+              temp.push(string.charAt(i));
+            }
+            if (grouped) result.push(temp);
+            else result = result.concat(temp);
+          }
+          return result;
+        };
+        var disassembleToString = function(str) {
+          if (typeof str !== "string") {
+            return "";
+          }
+          str = disassemble(str);
+          return str.join("");
+        };
+        var assemble = function(array) {
+          if (typeof array === "string") {
+            array = disassemble(array);
+          }
+          var result = [], length = array.length, code, stage = 0, complete_index = -1, previous_code, jong_joined = false;
+          function _makeHangul(index) {
+            var code2, cho, jung1, jung2, jong1 = 0, jong2, hangul2 = "";
+            jong_joined = false;
+            if (complete_index + 1 > index) {
+              return;
+            }
+            for (var step = 1; ; step++) {
+              if (step === 1) {
+                cho = array[complete_index + step].charCodeAt(0);
+                if (_isJung(cho)) {
+                  if (complete_index + step + 1 <= index && _isJung(jung1 = array[complete_index + step + 1].charCodeAt(0))) {
+                    result.push(String.fromCharCode(_isJungJoinable(cho, jung1)));
+                    complete_index = index;
+                    return;
+                  } else {
+                    result.push(array[complete_index + step]);
+                    complete_index = index;
+                    return;
+                  }
+                } else if (!_isCho(cho)) {
+                  result.push(array[complete_index + step]);
+                  complete_index = index;
+                  return;
+                }
+                hangul2 = array[complete_index + step];
+              } else if (step === 2) {
+                jung1 = array[complete_index + step].charCodeAt(0);
+                if (_isCho(jung1)) {
+                  cho = _isJongJoinable(cho, jung1);
+                  hangul2 = String.fromCharCode(cho);
+                  result.push(hangul2);
+                  complete_index = index;
+                  return;
+                } else {
+                  hangul2 = String.fromCharCode((CHO_HASH[cho] * 21 + JUNG_HASH[jung1]) * 28 + HANGUL_OFFSET);
+                }
+              } else if (step === 3) {
+                jung2 = array[complete_index + step].charCodeAt(0);
+                if (_isJungJoinable(jung1, jung2)) {
+                  jung1 = _isJungJoinable(jung1, jung2);
+                } else {
+                  jong1 = jung2;
+                }
+                hangul2 = String.fromCharCode((CHO_HASH[cho] * 21 + JUNG_HASH[jung1]) * 28 + JONG_HASH[jong1] + HANGUL_OFFSET);
+              } else if (step === 4) {
+                jong2 = array[complete_index + step].charCodeAt(0);
+                if (_isJongJoinable(jong1, jong2)) {
+                  jong1 = _isJongJoinable(jong1, jong2);
+                } else {
+                  jong1 = jong2;
+                }
+                hangul2 = String.fromCharCode((CHO_HASH[cho] * 21 + JUNG_HASH[jung1]) * 28 + JONG_HASH[jong1] + HANGUL_OFFSET);
+              } else if (step === 5) {
+                jong2 = array[complete_index + step].charCodeAt(0);
+                jong1 = _isJongJoinable(jong1, jong2);
+                hangul2 = String.fromCharCode((CHO_HASH[cho] * 21 + JUNG_HASH[jung1]) * 28 + JONG_HASH[jong1] + HANGUL_OFFSET);
+              }
+              if (complete_index + step >= index) {
+                result.push(hangul2);
+                complete_index = index;
+                return;
+              }
+            }
+          }
+          for (var i = 0; i < length; i++) {
+            code = array[i].charCodeAt(0);
+            if (!_isCho(code) && !_isJung(code) && !_isJong(code)) {
+              _makeHangul(i - 1);
+              _makeHangul(i);
+              stage = 0;
+              continue;
+            }
+            if (stage === 0) {
+              if (_isCho(code)) {
+                stage = 1;
+              } else if (_isJung(code)) {
+                stage = 4;
+              }
+            } else if (stage == 1) {
+              if (_isJung(code)) {
+                stage = 2;
+              } else {
+                if (_isJongJoinable(previous_code, code)) {
+                  stage = 5;
+                } else {
+                  _makeHangul(i - 1);
+                }
+              }
+            } else if (stage == 2) {
+              if (_isJong(code)) {
+                stage = 3;
+              } else if (_isJung(code)) {
+                if (_isJungJoinable(previous_code, code)) {
+                } else {
+                  _makeHangul(i - 1);
+                  stage = 4;
+                }
+              } else {
+                _makeHangul(i - 1);
+                stage = 1;
+              }
+            } else if (stage == 3) {
+              if (_isJong(code)) {
+                if (!jong_joined && _isJongJoinable(previous_code, code)) {
+                  jong_joined = true;
+                } else {
+                  _makeHangul(i - 1);
+                  stage = 1;
+                }
+              } else if (_isCho(code)) {
+                _makeHangul(i - 1);
+                stage = 1;
+              } else if (_isJung(code)) {
+                _makeHangul(i - 2);
+                stage = 2;
+              }
+            } else if (stage == 4) {
+              if (_isJung(code)) {
+                if (_isJungJoinable(previous_code, code)) {
+                  _makeHangul(i);
+                  stage = 0;
+                } else {
+                  _makeHangul(i - 1);
+                }
+              } else {
+                _makeHangul(i - 1);
+                stage = 1;
+              }
+            } else if (stage == 5) {
+              if (_isJung(code)) {
+                _makeHangul(i - 2);
+                stage = 2;
+              } else {
+                _makeHangul(i - 1);
+                stage = 1;
+              }
+            }
+            previous_code = code;
+          }
+          _makeHangul(i - 1);
+          return result.join("");
+        };
+        var search = function(a, b) {
+          var ad = disassemble(a).join(""), bd = disassemble(b).join("");
+          return ad.indexOf(bd);
+        };
+        var rangeSearch = function(haystack, needle) {
+          var hex = disassemble(haystack).join(""), nex = disassemble(needle).join(""), grouped = disassemble(haystack, true), re = new RegExp(nex, "gi"), indices = [], result;
+          if (!needle.length) return [];
+          while (result = re.exec(hex)) {
+            indices.push(result.index);
+          }
+          function findStart(index) {
+            for (var i = 0, length = 0; i < grouped.length; ++i) {
+              length += grouped[i].length;
+              if (index < length) return i;
+            }
+          }
+          function findEnd(index) {
+            for (var i = 0, length = 0; i < grouped.length; ++i) {
+              length += grouped[i].length;
+              if (index + nex.length <= length) return i;
+            }
+          }
+          return indices.map(function(i) {
+            return [findStart(i), findEnd(i)];
+          });
+        };
+        function Searcher(string) {
+          this.string = string;
+          this.disassembled = disassemble(string).join("");
+        }
+        Searcher.prototype.search = function(string) {
+          return disassemble(string).join("").indexOf(this.disassembled);
+        };
+        var endsWithConsonant = function(string) {
+          if (typeof string === "object") {
+            string = string.join("");
+          }
+          var code = string.charCodeAt(string.length - 1);
+          if (_isHangul(code)) {
+            code -= HANGUL_OFFSET;
+            var jong = code % 28;
+            if (jong > 0) {
+              return true;
+            }
+          } else if (_isConsonant(code)) {
+            return true;
+          }
+          return false;
+        };
+        var endsWith = function(string, target) {
+          return disassemble(string).pop() === target;
+        };
+        var hangul = {
+          disassemble: disassemble,
+          d: disassemble,
+          // alias for disassemble
+          disassembleToString: disassembleToString,
+          ds: disassembleToString,
+          // alias for disassembleToString
+          assemble: assemble,
+          a: assemble,
+          // alias for assemble
+          search: search,
+          rangeSearch: rangeSearch,
+          Searcher: Searcher,
+          endsWithConsonant: endsWithConsonant,
+          endsWith: endsWith,
+          isHangul: function(c) {
+            if (typeof c === "string")
+              c = c.charCodeAt(0);
+            return _isHangul(c);
+          },
+          isComplete: function(c) {
+            if (typeof c === "string")
+              c = c.charCodeAt(0);
+            return _isHangul(c);
+          },
+          isConsonant: function(c) {
+            if (typeof c === "string")
+              c = c.charCodeAt(0);
+            return _isConsonant(c);
+          },
+          isVowel: function(c) {
+            if (typeof c === "string")
+              c = c.charCodeAt(0);
+            return _isJung(c);
+          },
+          isCho: function(c) {
+            if (typeof c === "string")
+              c = c.charCodeAt(0);
+            return _isCho(c);
+          },
+          isJong: function(c) {
+            if (typeof c === "string")
+              c = c.charCodeAt(0);
+            return _isJong(c);
+          },
+          isHangulAll: function(str) {
+            if (typeof str !== "string") return false;
+            for (var i = 0; i < str.length; i++) {
+              if (!_isHangul(str.charCodeAt(i))) return false;
+            }
+            return true;
+          },
+          isCompleteAll: function(str) {
+            if (typeof str !== "string") return false;
+            for (var i = 0; i < str.length; i++) {
+              if (!_isHangul(str.charCodeAt(i))) return false;
+            }
+            return true;
+          },
+          isConsonantAll: function(str) {
+            if (typeof str !== "string") return false;
+            for (var i = 0; i < str.length; i++) {
+              if (!_isConsonant(str.charCodeAt(i))) return false;
+            }
+            return true;
+          },
+          isVowelAll: function(str) {
+            if (typeof str !== "string") return false;
+            for (var i = 0; i < str.length; i++) {
+              if (!_isJung(str.charCodeAt(i))) return false;
+            }
+            return true;
+          },
+          isChoAll: function(str) {
+            if (typeof str !== "string") return false;
+            for (var i = 0; i < str.length; i++) {
+              if (!_isCho(str.charCodeAt(i))) return false;
+            }
+            return true;
+          },
+          isJongAll: function(str) {
+            if (typeof str !== "string") return false;
+            for (var i = 0; i < str.length; i++) {
+              if (!_isJong(str.charCodeAt(i))) return false;
+            }
+            return true;
+          }
+        };
+        if (typeof define == "function" && define.amd) {
+          define(function() {
+            return hangul;
+          });
+        } else if (typeof module !== "undefined") {
+          module.exports = hangul;
+        } else {
+          window.Hangul = hangul;
+        }
+      })();
+    }
+  });
 
-eval("var __WEBPACK_AMD_DEFINE_RESULT__;/**\n * Hangul.js\n * https://github.com/e-/Hangul.js\n *\n * Copyright 2017, Jaemin Jo\n * under the MIT license.\n */\n\n(function(){\n  'use strict';\n  var CHO = [\n        'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ',\n        'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ',\n        'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ',\n        'ㅍ', 'ㅎ'\n      ],\n      JUNG = [\n        'ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ',\n        'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', ['ㅗ', 'ㅏ'], ['ㅗ', 'ㅐ'],\n        ['ㅗ', 'ㅣ'], 'ㅛ', 'ㅜ', ['ㅜ','ㅓ'], ['ㅜ','ㅔ'], ['ㅜ','ㅣ'],\n        'ㅠ', 'ㅡ', ['ㅡ', 'ㅣ'], 'ㅣ'\n      ],\n      JONG = [\n        '', 'ㄱ', 'ㄲ', ['ㄱ','ㅅ'], 'ㄴ', ['ㄴ','ㅈ'], ['ㄴ', 'ㅎ'], 'ㄷ', 'ㄹ',\n        ['ㄹ', 'ㄱ'], ['ㄹ','ㅁ'], ['ㄹ','ㅂ'], ['ㄹ','ㅅ'], ['ㄹ','ㅌ'], ['ㄹ','ㅍ'], ['ㄹ','ㅎ'], 'ㅁ',\n        'ㅂ', ['ㅂ','ㅅ'], 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'\n      ],\n      HANGUL_OFFSET = 0xAC00,\n      CONSONANTS = [\n        'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄸ',\n        'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ',\n        'ㅁ', 'ㅂ', 'ㅃ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ',\n        'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'\n      ],\n      COMPLETE_CHO = [\n        'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ',\n        'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ',\n        'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'\n      ],\n      COMPLETE_JUNG = [\n        'ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ',\n        'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ',\n        'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ',\n        'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'\n      ],\n      COMPLETE_JONG = [\n        '', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ',\n        'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ',\n        'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'\n      ],\n      COMPLEX_CONSONANTS = [\n        ['ㄱ','ㅅ','ㄳ'],\n        ['ㄴ','ㅈ','ㄵ'],\n        ['ㄴ','ㅎ','ㄶ'],\n        ['ㄹ','ㄱ','ㄺ'],\n        ['ㄹ','ㅁ','ㄻ'],\n        ['ㄹ','ㅂ','ㄼ'],\n        ['ㄹ','ㅅ','ㄽ'],\n        ['ㄹ','ㅌ','ㄾ'],\n        ['ㄹ','ㅍ','ㄿ'],\n        ['ㄹ','ㅎ','ㅀ'],\n        ['ㅂ','ㅅ','ㅄ']\n      ],\n      COMPLEX_VOWELS = [\n        ['ㅗ','ㅏ','ㅘ'],\n        ['ㅗ','ㅐ','ㅙ'],\n        ['ㅗ','ㅣ','ㅚ'],\n        ['ㅜ','ㅓ','ㅝ'],\n        ['ㅜ','ㅔ','ㅞ'],\n        ['ㅜ','ㅣ','ㅟ'],\n        ['ㅡ','ㅣ','ㅢ']\n      ],\n      CONSONANTS_HASH,\n      CHO_HASH,\n      JUNG_HASH,\n      JONG_HASH,\n      COMPLEX_CONSONANTS_HASH,\n      COMPLEX_VOWELS_HASH\n    ;\n\n  function _makeHash(array){\n    var length = array.length,\n        hash = {0 : 0}\n      ;\n    for (var i = 0; i < length; i++) {\n      if(array[i])\n        hash[array[i].charCodeAt(0)] = i;\n    }\n    return hash;\n  }\n\n  CONSONANTS_HASH = _makeHash(CONSONANTS);\n  CHO_HASH = _makeHash(COMPLETE_CHO);\n  JUNG_HASH = _makeHash(COMPLETE_JUNG);\n  JONG_HASH = _makeHash(COMPLETE_JONG);\n\n  function _makeComplexHash(array){\n    var length = array.length,\n        hash = {},\n        code1,\n        code2\n      ;\n    for (var i = 0; i < length; i++) {\n      code1 = array[i][0].charCodeAt(0);\n      code2 = array[i][1].charCodeAt(0);\n      if (typeof hash[code1] === 'undefined') {\n        hash[code1] = {};\n      }\n      hash[code1][code2] = array[i][2].charCodeAt(0);\n    }\n    return hash;\n  }\n\n  COMPLEX_CONSONANTS_HASH = _makeComplexHash(COMPLEX_CONSONANTS);\n  COMPLEX_VOWELS_HASH = _makeComplexHash(COMPLEX_VOWELS);\n\n  function _isConsonant(c) {\n    return typeof CONSONANTS_HASH[c] !== 'undefined';\n  }\n\n  function _isCho(c){\n    return typeof CHO_HASH[c] !== 'undefined';\n  }\n\n  function _isJung(c){\n    return typeof JUNG_HASH[c] !== 'undefined';\n  }\n\n  function _isJong(c){\n    return typeof JONG_HASH[c] !== 'undefined';\n  }\n\n  function _isHangul(c /* code number */){\n    return 0xAC00 <= c && c <= 0xd7a3;\n  }\n\n  function _isJungJoinable(a,b){\n    return (COMPLEX_VOWELS_HASH[a] && COMPLEX_VOWELS_HASH[a][b]) ? COMPLEX_VOWELS_HASH[a][b] : false;\n  }\n\n  function _isJongJoinable(a,b){\n    return COMPLEX_CONSONANTS_HASH[a] && COMPLEX_CONSONANTS_HASH[a][b] ? COMPLEX_CONSONANTS_HASH[a][b] : false;\n  }\n\n  var disassemble = function(string, grouped){\n    if (string === null) {\n      throw new Error('Arguments cannot be null');\n    }\n\n    if (typeof string === 'object') {\n      string = string.join('');\n    }\n\n    var result = [],\n        length = string.length,\n        cho,\n        jung,\n        jong,\n        code,\n        r\n      ;\n\n    for (var i = 0; i < length; i++) {\n      var temp = [];\n\n      code = string.charCodeAt(i);\n      if (_isHangul(code)) { // 완성된 한글이면\n        code -= HANGUL_OFFSET;\n        jong = code % 28;\n        jung = (code - jong) / 28 % 21;\n        cho = parseInt((code - jong) / 28 / 21);\n        temp.push(CHO[cho]);\n        if (typeof JUNG[jung] === 'object') {\n          temp = temp.concat(JUNG[jung]);\n        } else {\n          temp.push(JUNG[jung]);\n        }\n        if (jong > 0) {\n          if(typeof JONG[jong] === 'object') {\n            temp = temp.concat(JONG[jong]);\n          } else {\n            temp.push(JONG[jong]);\n          }\n        }\n      } else if (_isConsonant(code)) { //자음이면\n        if (_isCho(code)) {\n          r = CHO[CHO_HASH[code]];\n        } else {\n          r = JONG[JONG_HASH[code]];\n        }\n        if (typeof r === 'string') {\n          temp.push(r);\n        } else {\n          temp = temp.concat(r);\n        }\n      } else if (_isJung(code)) {\n        r = JUNG[JUNG_HASH[code]];\n        if (typeof r === 'string') {\n          temp.push(r);\n        } else {\n          temp = temp.concat(r);\n        }\n      } else {\n        temp.push(string.charAt(i));\n      }\n\n      if(grouped) result.push(temp);\n      else result = result.concat(temp);\n    }\n\n    return result;\n  };\n\n  var disassembleToString =  function(str) {\n    if (typeof str !== 'string') {\n      return '';\n    }\n    str = disassemble(str);\n    return str.join('');\n  };\n\n  var assemble = function(array){\n    if (typeof array === 'string') {\n      array = disassemble(array);\n    }\n\n    var result = [],\n        length = array.length,\n        code ,\n        stage = 0,\n        complete_index = -1, //완성된 곳의 인덱스\n        previous_code\n      ;\n\n    function _makeHangul(index){ // complete_index + 1부터 index까지를 greedy하게 한글로 만든다.\n      var code,\n          cho,\n          jung1,\n          jung2,\n          jong1 = 0,\n          jong2,\n          hangul = ''\n        ;\n      if (complete_index + 1 > index) {\n        return;\n      }\n      for (var step = 1; ; step++) {\n        if (step === 1) {\n          cho = array[complete_index + step].charCodeAt(0);\n          if (_isJung(cho)) { // 첫번째 것이 모음이면 1) ㅏ같은 경우이거나 2) ㅙ같은 경우이다\n            if (complete_index + step + 1 <= index && _isJung(jung1 = array[complete_index + step + 1].charCodeAt(0))) { //다음것이 있고 모음이면\n              result.push(String.fromCharCode(_isJungJoinable(cho, jung1)));\n              complete_index = index;\n              return;\n            } else {\n              result.push(array[complete_index + step]);\n              complete_index = index;\n              return;\n            }\n          } else if (!_isCho(cho)) {\n            result.push(array[complete_index + step]);\n            complete_index = index;\n            return;\n          }\n          hangul = array[complete_index + step];\n        } else if (step === 2) {\n          jung1 = array[complete_index + step].charCodeAt(0);\n          if (_isCho(jung1)) { //두번째 또 자음이 오면 ㄳ 에서 ㅅ같은 경우이다\n            cho = _isJongJoinable(cho, jung1);\n            hangul = String.fromCharCode(cho);\n            result.push(hangul);\n            complete_index = index;\n            return;\n          } else {\n            hangul = String.fromCharCode((CHO_HASH[cho] * 21 + JUNG_HASH[jung1]) * 28 + HANGUL_OFFSET);\n          }\n        } else if (step === 3) {\n          jung2 = array[complete_index + step].charCodeAt(0);\n          if (_isJungJoinable(jung1, jung2)) {\n            jung1 = _isJungJoinable(jung1, jung2);\n          } else {\n            jong1 = jung2;\n          }\n          hangul = String.fromCharCode((CHO_HASH[cho] * 21 + JUNG_HASH[jung1]) * 28 + JONG_HASH[jong1] + HANGUL_OFFSET);\n        } else if (step === 4) {\n          jong2 = array[complete_index + step].charCodeAt(0);\n          if (_isJongJoinable(jong1, jong2)) {\n            jong1 = _isJongJoinable(jong1, jong2);\n          } else {\n            jong1 = jong2;\n          }\n          hangul = String.fromCharCode((CHO_HASH[cho] * 21 + JUNG_HASH[jung1]) * 28 + JONG_HASH[jong1] + HANGUL_OFFSET);\n        } else if (step === 5) {\n          jong2 = array[complete_index + step].charCodeAt(0);\n          jong1 = _isJongJoinable(jong1, jong2);\n          hangul = String.fromCharCode((CHO_HASH[cho] * 21 + JUNG_HASH[jung1]) * 28 + JONG_HASH[jong1] + HANGUL_OFFSET);\n        }\n\n        if (complete_index + step >= index) {\n          result.push(hangul);\n          complete_index = index;\n          return;\n        }\n      }\n    }\n\n    for (var i = 0 ; i < length ; i++) {\n      code = array[i].charCodeAt(0);\n      if (!_isCho(code) && !_isJung(code) && !_isJong(code)){ //초, 중, 종성 다 아니면\n        _makeHangul(i-1);\n        _makeHangul(i);\n        stage = 0;\n        continue;\n      }\n      //console.log(stage, array[i]);\n      if (stage === 0) { // 초성이 올 차례\n        if (_isCho(code)) { // 초성이 오면 아무 문제 없다.\n          stage = 1;\n        } else if (_isJung(code)) {\n          // 중성이오면 ㅐ 또는 ㅘ 인것이다. 바로 구분을 못한다. 따라서 특수한 stage인 stage4로 이동\n          stage = 4;\n        }\n      } else if (stage == 1) { //중성이 올 차례\n        if (_isJung(code)) { //중성이 오면 문제없음 진행.\n          stage = 2;\n        } else { //아니고 자음이오면 ㄻ같은 경우가 있고 ㄹㅋ같은 경우가 있다.\n          if (_isJongJoinable(previous_code, code)) {\n            // 합쳐질 수 있다면 ㄻ 같은 경우인데 이 뒤에 모음이 와서 ㄹ마 가 될수도 있고 초성이 올 수도 있다. 따라서 섣불리 완성할 수 없다. 이땐 stage5로 간다.\n            stage = 5;\n          } else { //합쳐질 수 없다면 앞 글자 완성 후 여전히 중성이 올 차례\n            _makeHangul(i-1);\n          }\n        }\n      } else if (stage == 2) { //종성이 올 차례\n        if (_isJong(code)) { //종성이 오면 다음엔 자음 또는 모음이 온다.\n          stage = 3;\n        } else if (_isJung(code)) { //그런데 중성이 오면 앞의 모음과 합칠 수 있는지 본다.\n          if (_isJungJoinable(previous_code, code)) { //합칠 수 있으면 여전히 종성이 올 차례고 그대로 진행\n          } else { // 합칠 수 없다면 오타가 생긴 경우\n            _makeHangul(i-1);\n            stage = 4;\n          }\n        } else { // 받침이 안되는 자음이 오면 ㄸ 같은 이전까지 완성하고 다시시작\n          _makeHangul(i-1);\n          stage = 1;\n        }\n      } else if (stage == 3) { // 종성이 하나 온 상태.\n        if (_isJong(code)) { // 또 종성이면 합칠수 있는지 본다.\n          if (_isJongJoinable(previous_code, code)) { //합칠 수 있으면 계속 진행. 왜냐하면 이번에 온 자음이 다음 글자의 초성이 될 수도 있기 때문\n          } else { //없으면 한글자 완성\n            _makeHangul(i-1);\n            stage = 1; // 이 종성이 초성이 되고 중성부터 시작\n          }\n        } else if (_isCho(code)) { // 초성이면 한글자 완성.\n          _makeHangul(i-1);\n          stage = 1; //이 글자가 초성이되므로 중성부터 시작\n        } else if (_isJung(code)) { // 중성이면 이전 종성은 이 중성과 합쳐지고 앞 글자는 받침이 없다.\n          _makeHangul(i-2);\n          stage = 2;\n        }\n      } else if (stage == 4) { // 중성이 하나 온 상태\n        if (_isJung(code)) { //중성이 온 경우\n          if(_isJungJoinable(previous_code, code)) { //이전 중성과 합쳐질 수 있는 경우\n            _makeHangul(i);\n            stage = 0;\n          } else { //중성이 왔지만 못합치는 경우. ㅒㅗ 같은\n            _makeHangul(i-1);\n          }\n        } else { // 아니면 자음이 온 경우.\n          _makeHangul(i-1);\n          stage = 1;\n        }\n      } else if (stage == 5) { // 초성이 연속해서 두개 온 상태 ㄺ\n        if (_isJung(code)) { //이번에 중성이면 ㄹ가\n          _makeHangul(i-2);\n          stage = 2;\n        } else {\n          _makeHangul(i-1);\n          stage = 1;\n        }\n      }\n      previous_code = code;\n    }\n    _makeHangul(i-1);\n    return result.join('');\n  };\n\n  var search = function(a, b){\n    var ad = disassemble(a).join(''),\n        bd = disassemble(b).join('')\n        ;\n\n    return ad.indexOf(bd);\n  };\n\n  var rangeSearch = function(haystack, needle){\n    var hex = disassemble(haystack).join(''),\n        nex = disassemble(needle).join(''),\n        grouped = disassemble(haystack, true),\n        re = new RegExp(nex, 'gi'),\n        indices = [],\n        result;\n\n    if(!needle.length) return [];\n\n    while((result = re.exec(hex))) {\n      indices.push(result.index);\n    }\n\n    function findStart(index) {\n      for(var i = 0, length = 0; i < grouped.length; ++i) {\n        length += grouped[i].length;\n        if(index < length) return i;\n      }\n    }\n\n    function findEnd(index) {\n      for(var i = 0, length = 0; i < grouped.length; ++i) {\n        length += grouped[i].length;\n        if(index + nex.length <= length) return i;\n      }\n    }\n\n    return indices.map(function(i) {\n      return [findStart(i), findEnd(i)];\n    });\n  };\n\n  function Searcher(string) {\n    this.string = string;\n    this.disassembled = disassemble(string).join('');\n  }\n\n  Searcher.prototype.search = function(string) {\n    return disassemble(string).join('').indexOf(this.disassembled);\n  };\n\n  var endsWithConsonant = function (string) {\n    if (typeof string === 'object') {\n      string = string.join('');\n    }\n\n    var code = string.charCodeAt(string.length - 1);\n\n    if (_isHangul(code)) { // 완성된 한글이면\n      code -= HANGUL_OFFSET;\n      var jong = code % 28;\n      if (jong > 0) {\n        return true;\n      }\n    } else if (_isConsonant(code)) { //자음이면\n      return true;\n    }\n    return false;\n  };\n\n  var hangul = {\n    disassemble: disassemble,\n    d: disassemble, // alias for disassemble\n    disassembleToString: disassembleToString,\n    ds: disassembleToString, // alias for disassembleToString\n    assemble: assemble,\n    a: assemble, // alias for assemble\n    search: search,\n    rangeSearch: rangeSearch,\n    Searcher: Searcher,\n    endsWithConsonant: endsWithConsonant,\n    isHangul: function(c){\n      if (typeof c === 'string')\n        c = c.charCodeAt(0);\n      return _isHangul(c);\n    },\n    isComplete: function(c){\n      if (typeof c === 'string')\n        c = c.charCodeAt(0);\n      return _isHangul(c);\n    },\n    isConsonant: function(c){\n      if (typeof c === 'string')\n        c = c.charCodeAt(0);\n      return _isConsonant(c);\n    },\n    isVowel: function(c){\n      if (typeof c === 'string')\n        c = c.charCodeAt(0);\n      return _isJung(c);\n    },\n    isCho: function(c){\n      if (typeof c === 'string')\n        c = c.charCodeAt(0);\n      return _isCho(c);\n    },\n    isJong: function(c){\n      if (typeof c === 'string')\n        c = c.charCodeAt(0);\n      return _isJong(c);\n    },\n    isHangulAll: function(str){\n      if (typeof str !== 'string') return false;\n      for (var i = 0; i < str.length; i++) {\n        if (!_isHangul(str.charCodeAt(i))) return false;\n      }\n      return true;\n    },\n    isCompleteAll: function(str){\n      if (typeof str !== 'string') return false;\n      for (var i = 0; i < str.length; i++) {\n        if (!_isHangul(str.charCodeAt(i))) return false;\n      }\n      return true;\n    },\n    isConsonantAll: function(str){\n      if (typeof str !== 'string') return false;\n      for (var i = 0; i < str.length; i++) {\n        if (!_isConsonant(str.charCodeAt(i))) return false;\n      }\n      return true;\n    },\n    isVowelAll: function(str){\n      if (typeof str !== 'string') return false;\n      for (var i = 0; i < str.length; i++) {\n        if (!_isJung(str.charCodeAt(i))) return false;\n      }\n      return true;\n    },\n    isChoAll: function(str){\n      if (typeof str !== 'string') return false;\n      for (var i = 0; i < str.length; i++) {\n        if (!_isCho(str.charCodeAt(i))) return false;\n      }\n      return true;\n    },\n    isJongAll: function(str){\n      if (typeof str !== 'string') return false;\n      for (var i = 0; i < str.length; i++) {\n        if (!_isJong(str.charCodeAt(i))) return false;\n      }\n      return true;\n    }\n  };\n\n  if (true) {\n    !(__WEBPACK_AMD_DEFINE_RESULT__ = (function(){\n      return hangul;\n    }).call(exports, __webpack_require__, exports, module),\n\t\t\t\t__WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__));\n  } else {}\n})();\n\n\n\n//# sourceURL=webpack://TextTypingAnimation/./node_modules/hangul-js/hangul.js?");
-
-/***/ }),
-
-/***/ "./src/index.js":
-/*!**********************!*\
-  !*** ./src/index.js ***!
-  \**********************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-eval("var __WEBPACK_AMD_DEFINE_RESULT__;const h = __webpack_require__(/*! hangul-js */ \"./node_modules/hangul-js/hangul.js\");\n\nvar TextTypingAnimation = (function () {\n  var defaultOptions = {\n    start: true,\n    repeat: false\n  };\n  \n  var defaultStep = {\n    delay: 100,\n    duration: null,\n    append: false,\n  };\n\n  var TYPE_GO = 0;\n  var TYPE_BACK = 1;\n  var TYPE_DELAY = 2;\n  var TYPE_CLEAR = 3;\n\n  var STATUS_START = 'START';\n  var STATUS_PAUSE = 'PAUSE';\n  var STATUS_WAIT = 'WAIT';\n\n  function TextTypingAnimation(element, options) {\n    if (!element) {\n      console.error('TypeTypingAnimation: not exist element');\n      return false;\n    }\n\n    this._init(element, options);\n  }\n\n  function calcDelayByDuration(duration, textLen) {\n    return duration / textLen;\n  }\n\n  function writeText(writeTextArr) {\n    var that = this;\n    var element = this.element;\n    var step = this.activeStep;\n    var delay = step.delay;\n    var duration = step.duration;\n\n    var writeTextArrLen = writeTextArr.length;\n    if (writeTextArrLen > 0) {\n      if (duration) {\n        delay = calcDelayByDuration(duration, writeTextArrLen);\n      }\n\n      var count = 0;\n      this.interval = setInterval(function () {\n        if (that.status === STATUS_PAUSE) {\n          return true;\n        }\n        \n        that.status = STATUS_START;\n\n        element.innerHTML = writeTextArr[count].replace(/\\n/gi, '<br>');\n        count++;\n        \n        if (count === writeTextArrLen) {\n          clearInterval(that.interval);\n          that.interval = null;\n          that._isProcessing = false;\n          that.text = element.innerHTML.replace(/(<br>)/gm, '\\n');\n          execute.call(that);\n        }\n      }, delay);\n    }\n  }\n\n  function execute() {\n    var _isProcessing = this._isProcessing;\n    if (_isProcessing || this.steps.length === 0 || this.options.start === false) return false;\n\n    this.activeIndex++;\n    if (!this.steps[this.activeIndex]) {\n      var initRepeat = this.initOptions.repeat;\n      if (initRepeat === false) {\n        return false;\n      }\n\n      if (initRepeat === true) {\n        this.activeIndex = 0;\n      } else if (typeof initRepeat === 'number') {\n        if (this.options.repeat + 1 === initRepeat) {\n          return false;\n        }\n\n        this.options.repeat++;\n        this.activeIndex = 0;\n      }\n    }\n\n    this.activeStep = this.steps[this.activeIndex];\n\n    this._isProcessing = true;\n    var type = this.activeStep.type;\n\n    switch(type) {\n      case TYPE_GO: \n        go.call(this);\n        break;\n      case TYPE_BACK:\n        back.call(this);\n        break;\n      case TYPE_DELAY:\n        delay.call(this);\n        break;\n      case TYPE_CLEAR:\n        clear.call(this);\n        break;\n    }\n  }\n\n  function go() {\n    var step = this.activeStep;\n    var isAppend = step.append;\n    var writeTextArr = [];\n    var strs = step.text;\n\n    var strSplit= strs.split('\\n');\n    var newStrList = [];\n    strSplit.forEach(function (str) {\n      newStrList.push(h.disassemble(str, true));\n    });\n\n    var newStr = isAppend === true ? this.text : '';\n    for (var i = 0, newStrListLen = newStrList.length; i < newStrListLen; i++) {\n      var cvsList = newStrList[i];\n\n      if (i !== 0) {\n        newStr += '<br>';\n      }\n\n      for (var j = 0, cvsListLen = cvsList.length; j < cvsListLen; j++) {\n        var cvsItem = cvsList[j];\n        var char = '';\n\n        for (var k = 0, cvsItemLen = cvsItem.length; k < cvsItemLen; k++) {\n          char = h.assemble(cvsItem.slice(0, k + 1));\n          var tmpStr = newStr + char;\n          writeTextArr.push(tmpStr);\n        }\n        \n        newStr += char;\n      }\n    }\n\n    writeText.call(this, writeTextArr);\n  }\n\n  function back() {\n    var step = this.activeStep;\n    var strs;\n    var writeTextArr = [];\n    if (typeof step === 'string')\n      strs = step;\n    else if (step.text !== undefined)\n      strs = step.text;\n    else\n      strs = this.text;\n    \n    var strSplit = strs.split('\\n');\n    var newStrList = [];\n    strSplit.forEach(function (str) {\n      newStrList.push(h.disassemble(str, true));\n    });\n\n    for (var i = newStrList.length - 1; i >= 0; i--) {\n      var maintainStr = this.text.substring(0, this.text.indexOf(strSplit[i]));\n      var cvsList = newStrList[i];\n\n      for (var j = cvsList.length - 1; j >= 0; j--) {\n        var cvsItem = cvsList[j];\n        var char = '';\n        var substringText = strSplit[i].substring(0, j);\n\n        for (var k = cvsItem.length - 1; k >= 0; k--) {\n          char = h.assemble(cvsItem.slice(0, k));\n          var tmpStr = maintainStr + substringText + char;\n\n          if (i === newStrList.length - 1 && j === cvsList.length - 1)\n            writeTextArr.push(tmpStr);\n          else if (k === 0) {\n            writeTextArr.push(tmpStr);\n          }\n        }\n      }\n    }\n\n    writeText.call(this, writeTextArr);\n  }\n\n  function delay() {\n    var that = this;\n    var step = this.activeStep;\n    var delay = step.delay;\n\n    setTimeout(function () {\n      that._isProcessing = false;\n      execute.call(that);\n    }, delay);\n  }\n\n  function clear() {\n    this.text = '';\n    this.element.innerHTML = '';\n    this._isProcessing = false;\n    execute.call(this);\n  }\n\n  TextTypingAnimation.prototype._init = function (element, options) {\n    if (!options) { options = {}; }\n\n    this.element = element;\n    this.text = '';\n    this.interval = null;\n    this.status = STATUS_WAIT;\n    this.steps = [];\n    this.activeStep = null;\n    this.activeIndex = -1;\n    options.start = options.start === false ? options.start : defaultOptions.start;\n    options.repeat = typeof options.repeat !== 'undefined' ? options.repeat : defaultOptions.repeat;\n    this.initOptions = JSON.parse(JSON.stringify(options));\n    this.options = options;\n    this.options.repeat = 0;\n    this._isProcessing = false;\n  };\n\n  TextTypingAnimation.prototype._initStep = function (obj) {\n    if (!this.element) {\n      return false;\n    }\n\n    var step = {\n      delay: obj.delay || defaultStep.delay,\n      duration: obj.duration || defaultStep.duration,\n      append: obj.append || defaultStep.append,\n      text: obj.text,\n      type: obj.type\n    };\n\n    if (obj.type === TYPE_CLEAR && obj.duration) {\n      step.type = TYPE_BACK;\n    }\n\n    this.steps.push(step);\n    execute.call(this);\n  };\n\n  TextTypingAnimation.prototype.go = function (obj) {\n    if (typeof obj === 'string') {\n      obj = {\n        text: obj\n      };\n    }\n\n    obj.type = TYPE_GO;\n    this._initStep(obj);\n    return this;\n  };\n\n  TextTypingAnimation.prototype.back = function (obj) {\n    obj.type = TYPE_BACK;\n    this._initStep(obj);\n    return this;\n  };\n\n  TextTypingAnimation.prototype.delay = function (delay) {\n    obj = { \n      type: TYPE_DELAY,\n      delay: delay\n    };\n    this._initStep(obj);\n    return this;\n  };\n\n  TextTypingAnimation.prototype.clear = function (duration) {\n    obj = { \n      type: TYPE_CLEAR,\n      duration: duration ? duration : undefined\n    };\n    this._initStep(obj);\n    return this;\n  };\n\n  TextTypingAnimation.prototype.start = function () {\n    this.options.start = true;\n    execute.call(this);\n  };\n\n  TextTypingAnimation.prototype.stop = function () {\n    if (this.interval) {\n      clearInterval(this.interval);\n      this.interval = null;\n    }\n\n    this._isProcessing = false;\n    this.activeIndex = -1;\n    this.activeStep = null;\n    this.status = STATUS_WAIT;\n    this.options.start = false;\n    execute.call(this);\n  };\n\n  TextTypingAnimation.prototype.pause = function () {\n    this.status = STATUS_PAUSE;\n  };\n\n  TextTypingAnimation.prototype.restart = function () {\n    this.status = STATUS_START;\n  };\n\n  return TextTypingAnimation;\n})();\n\nif (true) {\n  !(__WEBPACK_AMD_DEFINE_RESULT__ = (function(){\n    return TextTypingAnimation;\n  }).call(exports, __webpack_require__, exports, module),\n\t\t\t\t__WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__));\n} else {}\n\n//# sourceURL=webpack://TextTypingAnimation/./src/index.js?");
-
-/***/ })
-
-/******/ });
+  // src/index.js
+  var require_index = __commonJS({
+    "src/index.js": function(exports, module) {
+      var h = require_hangul();
+      var TextTypingAnimation = (function() {
+        var defaultOptions = {
+          start: true,
+          repeat: false
+        };
+        var defaultStep = {
+          delay: 100,
+          duration: null,
+          append: false
+        };
+        var TYPE_GO = 0;
+        var TYPE_BACK = 1;
+        var TYPE_DELAY = 2;
+        var TYPE_CLEAR = 3;
+        var STATUS_START = "START";
+        var STATUS_PAUSE = "PAUSE";
+        var STATUS_WAIT = "WAIT";
+        function TextTypingAnimation2(element, options) {
+          if (!element) {
+            console.error("TypeTypingAnimation: not exist element");
+            return false;
+          }
+          this._init(element, options);
+        }
+        function calcDelayByDuration(duration, textLen) {
+          return duration / textLen;
+        }
+        function escapeHtml(str) {
+          return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+        function render(element, text) {
+          element.innerHTML = escapeHtml(text).replace(/\n/g, "<br>");
+        }
+        function finishStep() {
+          this._isProcessing = false;
+          execute.call(this);
+        }
+        function writeText(writeTextArr) {
+          var that = this;
+          var element = this.element;
+          var step = this.activeStep;
+          var delay2 = step.delay;
+          var duration = step.duration;
+          var writeTextArrLen = writeTextArr.length;
+          if (writeTextArrLen === 0) {
+            finishStep.call(this);
+            return;
+          }
+          if (duration) {
+            delay2 = calcDelayByDuration(duration, writeTextArrLen);
+          }
+          var count = 0;
+          this.interval = setInterval(function() {
+            if (that.status === STATUS_PAUSE) {
+              return true;
+            }
+            that.status = STATUS_START;
+            that.text = writeTextArr[count];
+            render(element, that.text);
+            count++;
+            if (count === writeTextArrLen) {
+              clearInterval(that.interval);
+              that.interval = null;
+              finishStep.call(that);
+            }
+          }, delay2);
+        }
+        function execute() {
+          var _isProcessing = this._isProcessing;
+          if (_isProcessing || this.steps.length === 0 || this.options.start === false) return false;
+          var nextIndex = this.activeIndex + 1;
+          if (!this.steps[nextIndex]) {
+            var initRepeat = this.initOptions.repeat;
+            if (initRepeat === true) {
+              nextIndex = 0;
+            } else if (typeof initRepeat === "number" && this.options.repeat + 1 < initRepeat) {
+              this.options.repeat++;
+              nextIndex = 0;
+            } else {
+              return false;
+            }
+          }
+          this.activeIndex = nextIndex;
+          this.activeStep = this.steps[this.activeIndex];
+          this._isProcessing = true;
+          var type = this.activeStep.type;
+          switch (type) {
+            case TYPE_GO:
+              go.call(this);
+              break;
+            case TYPE_BACK:
+              back.call(this);
+              break;
+            case TYPE_DELAY:
+              delay.call(this);
+              break;
+            case TYPE_CLEAR:
+              clear.call(this);
+              break;
+          }
+        }
+        function go() {
+          var step = this.activeStep;
+          var isAppend = step.append;
+          var writeTextArr = [];
+          var strs = step.text;
+          var strSplit = strs.split("\n");
+          var newStrList = [];
+          strSplit.forEach(function(str) {
+            newStrList.push(h.disassemble(str, true));
+          });
+          var newStr = isAppend === true ? this.text : "";
+          for (var i = 0, newStrListLen = newStrList.length; i < newStrListLen; i++) {
+            var cvsList = newStrList[i];
+            if (i !== 0) {
+              newStr += "\n";
+            }
+            for (var j = 0, cvsListLen = cvsList.length; j < cvsListLen; j++) {
+              var cvsItem = cvsList[j];
+              var char = "";
+              for (var k = 0, cvsItemLen = cvsItem.length; k < cvsItemLen; k++) {
+                char = h.assemble(cvsItem.slice(0, k + 1));
+                var tmpStr = newStr + char;
+                writeTextArr.push(tmpStr);
+              }
+              newStr += char;
+            }
+          }
+          writeText.call(this, writeTextArr);
+        }
+        function back() {
+          var step = this.activeStep;
+          var strs;
+          var writeTextArr = [];
+          if (typeof step === "string")
+            strs = step;
+          else if (step.text !== void 0)
+            strs = step.text;
+          else
+            strs = this.text;
+          var strSplit = strs.split("\n");
+          var newStrList = [];
+          strSplit.forEach(function(str) {
+            newStrList.push(h.disassemble(str, true));
+          });
+          for (var i = newStrList.length - 1; i >= 0; i--) {
+            var maintainStr = this.text.substring(0, this.text.indexOf(strSplit[i]));
+            var cvsList = newStrList[i];
+            for (var j = cvsList.length - 1; j >= 0; j--) {
+              var cvsItem = cvsList[j];
+              var char = "";
+              var substringText = strSplit[i].substring(0, j);
+              for (var k = cvsItem.length - 1; k >= 0; k--) {
+                char = h.assemble(cvsItem.slice(0, k));
+                var tmpStr = maintainStr + substringText + char;
+                if (i === newStrList.length - 1 && j === cvsList.length - 1)
+                  writeTextArr.push(tmpStr);
+                else if (k === 0) {
+                  writeTextArr.push(tmpStr);
+                }
+              }
+            }
+          }
+          writeText.call(this, writeTextArr);
+        }
+        function delay() {
+          var that = this;
+          var step = this.activeStep;
+          this.timeout = setTimeout(function() {
+            that.timeout = null;
+            if (that.status === STATUS_PAUSE) {
+              that._resumeAfterPause = function() {
+                finishStep.call(that);
+              };
+              return;
+            }
+            finishStep.call(that);
+          }, step.delay);
+        }
+        function clear() {
+          this.text = "";
+          this.element.innerHTML = "";
+          finishStep.call(this);
+        }
+        TextTypingAnimation2.prototype._init = function(element, options) {
+          if (!options) {
+            options = {};
+          }
+          this.element = element;
+          this.text = "";
+          this.interval = null;
+          this.timeout = null;
+          this._resumeAfterPause = null;
+          this.status = STATUS_WAIT;
+          this.steps = [];
+          this.activeStep = null;
+          this.activeIndex = -1;
+          options.start = options.start === false ? options.start : defaultOptions.start;
+          options.repeat = typeof options.repeat !== "undefined" ? options.repeat : defaultOptions.repeat;
+          this.initOptions = JSON.parse(JSON.stringify(options));
+          this.options = options;
+          this.options.repeat = 0;
+          this._isProcessing = false;
+        };
+        TextTypingAnimation2.prototype._initStep = function(obj) {
+          if (!this.element) {
+            return false;
+          }
+          var step = {
+            delay: obj.delay || defaultStep.delay,
+            duration: obj.duration || defaultStep.duration,
+            append: obj.append || defaultStep.append,
+            text: obj.text,
+            type: obj.type
+          };
+          if (obj.type === TYPE_CLEAR && obj.duration) {
+            step.type = TYPE_BACK;
+          }
+          this.steps.push(step);
+          execute.call(this);
+        };
+        TextTypingAnimation2.prototype.go = function(obj) {
+          if (typeof obj === "string") {
+            obj = {
+              text: obj
+            };
+          }
+          obj.type = TYPE_GO;
+          this._initStep(obj);
+          return this;
+        };
+        TextTypingAnimation2.prototype.back = function(obj) {
+          if (typeof obj === "string") {
+            obj = { text: obj };
+          } else if (!obj) {
+            obj = {};
+          }
+          obj.type = TYPE_BACK;
+          this._initStep(obj);
+          return this;
+        };
+        TextTypingAnimation2.prototype.delay = function(delay2) {
+          var obj = {
+            type: TYPE_DELAY,
+            delay: delay2
+          };
+          this._initStep(obj);
+          return this;
+        };
+        TextTypingAnimation2.prototype.clear = function(duration) {
+          var obj = {
+            type: TYPE_CLEAR,
+            duration: duration ? duration : void 0
+          };
+          this._initStep(obj);
+          return this;
+        };
+        TextTypingAnimation2.prototype.start = function() {
+          this.options.start = true;
+          execute.call(this);
+        };
+        TextTypingAnimation2.prototype.stop = function() {
+          if (this.interval) {
+            clearInterval(this.interval);
+            this.interval = null;
+          }
+          if (this.timeout) {
+            clearTimeout(this.timeout);
+            this.timeout = null;
+          }
+          this._resumeAfterPause = null;
+          this._isProcessing = false;
+          this.activeIndex = -1;
+          this.activeStep = null;
+          this.status = STATUS_WAIT;
+          this.options.start = false;
+          execute.call(this);
+        };
+        TextTypingAnimation2.prototype.pause = function() {
+          this.status = STATUS_PAUSE;
+        };
+        TextTypingAnimation2.prototype.restart = function() {
+          this.status = STATUS_START;
+          var resume = this._resumeAfterPause;
+          if (resume) {
+            this._resumeAfterPause = null;
+            resume();
+          }
+        };
+        return TextTypingAnimation2;
+      })();
+      module.exports = TextTypingAnimation;
+    }
+  });
+  return require_index();
+})();
+return TextTypingAnimation;
 });
